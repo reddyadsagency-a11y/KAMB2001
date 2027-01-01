@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: study-store-bot
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: EMOJI_PACK
+        sync: false
+      - key: ADMIN_IDS
+        value: ""
+      - key: ENABLE_PREMIUM_EMOJI
+        value: "1"
+      - key: AUTO_DELETE_SECONDS
+        value: "40"
+      - key: LIFETIME_DAYS
+        value: "36500"

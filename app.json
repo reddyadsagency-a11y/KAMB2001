@@ -1,0 +1,65 @@
+{
+  "name": "Study & Course Store Telegram Bot",
+  "description": "Modular Telegram course & digital store bot with Dual Database (SQLite + MongoDB), 1-Click Emoji Pack Importer, 3-Mode FSub, Local UPI QR, and Built-in Clone Manager.",
+  "keywords": [
+    "telegram",
+    "bot",
+    "python",
+    "mongodb",
+    "sqlite",
+    "courses",
+    "upi"
+  ],
+  "stack": "heroku-22",
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Your Telegram Bot Token from @BotFather (Required)",
+      "required": true
+    },
+    "ADMIN_ID": {
+      "description": "Your primary numeric Telegram User ID from @userinfobot (Required)",
+      "required": true
+    },
+    "MONGO_URI": {
+      "description": "MongoDB Atlas connection URI (Recommended for 25,000+ users & redeploy persistence; leave blank to use local SQLite)",
+      "required": false,
+      "value": ""
+    },
+    "EMOJI_PACK": {
+      "description": "Optional Telegram Custom Emoji Pack name or link (e.g. PackName or https://t.me/addemoji/PackName) to auto-import on boot",
+      "required": false,
+      "value": ""
+    },
+    "ADMIN_IDS": {
+      "description": "Optional comma-separated extra admin numeric IDs",
+      "required": false,
+      "value": ""
+    },
+    "ENABLE_PREMIUM_EMOJI": {
+      "description": "Set to 1 to enable Telegram Premium custom emojis on texts & inline buttons",
+      "required": false,
+      "value": "1"
+    },
+    "AUTO_DELETE_SECONDS": {
+      "description": "Auto-delete timer in seconds when Auto Delete is enabled in Admin Panel",
+      "required": false,
+      "value": "40"
+    },
+    "LIFETIME_DAYS": {
+      "description": "Number of days treated as Lifetime validity",
+      "required": false,
+      "value": "36500"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  }
+}
